@@ -7,7 +7,7 @@ A small Open Agentic Web site for a flat-pack carton supplier. It publishes one 
 
 It takes no orders and no payments, and asks for no personal data. The rates are a demo price list.
 
-It exists so that [Ozon Profit Guard](../ozon-agentic-web) has a real, separate partner to ask: a different repository, a different origin, its own manifest, network and bridge. The seller site calls it only after the visitor agrees on the runtime's consent card.
+It exists so that [Ozon Profit Guard](https://github.com/jlcglobal/ozon-profit-guard) has a real, separate partner to ask: a different repository, a different origin, its own manifest, network and bridge. The seller site calls it only after the visitor agrees on the runtime's consent card.
 
 ## Run
 
@@ -15,7 +15,7 @@ It exists so that [Ozon Profit Guard](../ozon-agentic-web) has a real, separate 
 node serve.mjs          # http://localhost:8790/
 ```
 
-Network URL: `http://localhost:8790/carton_supplier_peer` (the https URL once hosted). Every file is public and served with `Access-Control-Allow-Origin: *` (`vercel.json` does the same when hosted), because calling sites read the manifest, the network file, the bridge and `quote.js` from their own pages.
+Live site: https://carton-supplier-peer.pages.dev · Network URL: `https://carton-supplier-peer.pages.dev/carton_supplier_peer`. Every file is public and served with `Access-Control-Allow-Origin: *` (`vercel.json` does the same when hosted), because calling sites read the manifest, the network file, the bridge and `quote.js` from their own pages.
 
 ## Files
 
