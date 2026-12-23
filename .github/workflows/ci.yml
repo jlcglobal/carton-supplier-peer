@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run supplier quote tests
+        run: node --test tests/*.test.mjs
+      - name: Validate Open Agentic Web manifests
+        run: |
+          node -e "const fs=require('node:fs'); for(const f of ['agent-manifest.json','agent-mcp.json','carton_supplier_peer.network.json','links.json']) JSON.parse(fs.readFileSync(f,'utf8')); console.log('PEER_MANIFESTS_OK');"
