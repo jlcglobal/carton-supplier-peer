@@ -3,41 +3,45 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google" content="notranslate">
     <title>Carton Supplier Desk · flat-pack MOQ quotes</title>
     <meta name="description" content="Flat-pack carton supplier desk. MOQ 50/200/500 compressed-carton quotes, callable by other agent sites on the Open Agentic Web.">
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="alternate" type="application/json" href="./agent-manifest.json" title="Agent manifest">
     <style>
-      :root { --ink:#111; --mute:#6b6b66; --line:#dedbd2; --paper:#f7f6f2; --safe:#1f6b43; --safe-bg:#eaf2ec;
-        --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; --sans: "Inter", "Helvetica Neue", Arial, sans-serif; }
+      /* Matched to Ozon Profit Guard / JLCPro palette: 宣纸 · 墨砚 · 朱砂印 + Georgia tnum/lnum */
+      :root { --ink:#1f1d1a; --mute:#5f5b55; --line:rgba(31,29,26,0.14); --paper:#f3f2ee; --surface:#fbfbf9; --field:#ebe9e4; --safe:#456136; --safe-bg:#e2ecdc; --err:#8a3f3f; --accent:#c2412a;
+        --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        --num: Georgia, "Songti SC", "Noto Serif SC", "STSong", serif;
+        --sans: "Inter", -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
       * { box-sizing: border-box; }
-      body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 var(--sans); }
-      .wrap { max-width: 920px; margin: 0 auto; padding: 48px 24px 64px; }
-      .kicker { font: 600 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
-      h1 { font-size: 40px; line-height: 1.05; letter-spacing: -.02em; margin: 12px 0 8px; font-weight: 700; }
-      .lede { color: var(--mute); max-width: 620px; margin: 0 0 40px; }
-      .rule { border: 0; border-top: 1px solid var(--ink); margin: 0 0 16px; }
-      .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 48px 28px 64px; }
+      .kicker { font: 600 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+      h1 { font-family: var(--num); font-size: 40px; line-height: 1.08; letter-spacing: -.02em; margin: 12px 0 10px; font-weight: 700; }
+      .lede { color: var(--mute); max-width: 660px; margin: 0 0 36px; font-size: 15px; }
+      .rule { border: 0; border-top: 2px solid var(--ink); margin: 0 0 16px; }
+      .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
       .head h2 { font-size: 13px; font-family: var(--mono); letter-spacing: .08em; text-transform: uppercase; margin: 0; }
-      .head span { font: 12px var(--mono); color: var(--mute); }
-      table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-      th, td { text-align: right; padding: 12px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+      .head span { font-family: var(--num); font-size: 15px; font-feature-settings: "tnum","lnum"; color: var(--mute); }
+      table { width: 100%; border-collapse: collapse; font-family: var(--num); font-size: 15px; font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum","lnum"; background: var(--surface); border: 1px solid var(--line); }
+      th, td { text-align: right; padding: 12px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
       th:first-child, td:first-child { text-align: left; }
-      th { font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+      th { font: 600 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); background: var(--paper); border-bottom: 1px solid var(--ink); }
       tr.rec td { background: var(--safe-bg); }
-      .pos { color: var(--safe); font-weight: 600; }
-      .neg { color: #a61d1d; font-weight: 600; }
-      .tag { font: 700 10px var(--mono); background: var(--safe); color: #fff; padding: 2px 6px; margin-left: 6px; }
+      .pos { color: var(--safe); font-weight: 700; }
+      .neg { color: var(--err); font-weight: 700; }
+      .tag { font: 700 12px var(--mono); background: var(--safe); color: #fbfbf9; padding: 2px 7px; margin-left: 6px; }
       .scroll { overflow-x: auto; }
-      form { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 32px 0 16px; }
-      label { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--mute); display: grid; gap: 6px; }
-      input { font: 15px var(--sans); padding: 8px 10px; border: 1px solid var(--line); background: #fff; width: 100%; }
-      input:focus { outline: 2px solid var(--ink); outline-offset: -1px; }
-      .agent { margin-top: 48px; padding: 20px; border: 1px solid var(--line); background: #fff; }
-      .agent code { font: 13px var(--mono); background: var(--paper); padding: 1px 5px; }
-      footer { margin-top: 40px; font: 12px var(--mono); color: var(--mute); }
+      form { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 24px 0 18px; }
+      label { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--mute); display: grid; gap: 6px; }
+      input { font-family: var(--num); font-size: 18px; font-weight: 600; font-feature-settings: "tnum","lnum"; padding: 8px 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 100%; }
+      input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+      .agent { margin-top: 40px; padding: 22px 24px; border: 1px solid var(--line); background: var(--surface); }
+      .agent code { font: 13px var(--mono); background: var(--field); padding: 2px 6px; }
+      footer { margin-top: 36px; font: 12.5px var(--mono); color: var(--mute); }
       a { color: inherit; }
-      @media (max-width: 640px) { h1 { font-size: 30px; } form { grid-template-columns: 1fr 1fr; } .wrap { padding: 32px 16px; } }
+      @media (max-width: 680px) { h1 { font-size: 30px; } form { grid-template-columns: 1fr 1fr; } .wrap { padding: 32px 16px; } }
     </style>
     <script type="module" src="./page.js"></script>
     <link rel="stylesheet" href="./assistant.css">
@@ -45,9 +49,9 @@
   </head>
   <body>
     <main class="wrap">
-      <div class="kicker">Supplier node · Open Agentic Web</div>
+      <div class="kicker">Supplier node · Open Agentic Web (Demo Rate Card)</div>
       <h1>Carton Supplier Desk</h1>
-      <p class="lede">Compressed flat-pack cartons for cross-border sellers. A lower carton means a lower volumetric weight, so the freight saved has to beat the box cost. This page shows the public rate card; other agent sites can ask our quote agent the same thing after their visitor agrees.</p>
+      <p class="lede">Compressed flat-pack cartons for cross-border sellers. A lower carton means a lower volumetric weight, so the freight saved has to beat the box cost. This page shows the public demo rate card; other agent sites can ask our quote agent the same thing after their visitor agrees.</p>
 
       <hr class="rule">
       <div class="head"><h2>Quote</h2><span id="spec">45 × 35 × 16.7 cm</span></div>
@@ -68,8 +72,8 @@
 
       <section id="assistant" class="assistant agent" aria-labelledby="assistant-heading">
         <div class="kicker">Quote agent</div>
-        <h2 id="assistant-heading" style="margin:8px 0">Ask the carton desk</h2>
-        <p>Give a carton size, the height you want and the freight you save per unit. The agent quotes MOQ 50 / 200 / 500 from the rate card above.</p>
+        <h2 id="assistant-heading" style="margin:8px 0;font-family:var(--num);font-size:22px">Ask the carton desk</h2>
+        <p>Give a carton size, the height you want and the freight you save per unit. The agent quotes MOQ 50 / 200 / 500 from the demo rate card above.</p>
         <p class="assistant-note">Your messages go to the LLM provider you choose in the settings below. The desk takes no orders or payments here.</p>
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
         <div id="agent-app">
@@ -87,7 +91,7 @@
         <p>Network URL: <code id="net-url">./carton_supplier_peer</code> · manifest: <a href="./agent-manifest.json">agent-manifest.json</a></p>
         <p>Shared reads: <code>get_moq_rate_card</code>, <code>quote_flatpack_repack</code>. No orders, no payments, no personal data. Rates are a demo price list.</p>
       </section>
-      <footer>MIT · runtime by Cognizant AI Lab (Apache-2.0)</footer>
+      <footer>MIT · runtime by Cognizant AI Lab (Apache-2.0) · Paired with <a href="https://ozon-profit-guard.pages.dev">Ozon Profit Guard ↗</a></footer>
     </main>
   </body>
 </html>

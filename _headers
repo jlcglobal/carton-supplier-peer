@@ -2,3 +2,4 @@
   Access-Control-Allow-Origin: *
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; frame-ancestors 'self' https://ozon-profit-guard.pages.dev http://127.0.0.1:* http://localhost:*; base-uri 'self'; object-src 'none'
