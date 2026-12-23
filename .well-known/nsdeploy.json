@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "carton_supplier_peer",
+      "front_man": "carton_quote_agent",
+      "aliases": [
+        "carton_supplier_peer",
+        "carton_quote_agent"
+      ],
+      "url": "carton_supplier_peer"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

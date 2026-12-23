@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "carton_supplier_peer",
+  "front_man": "carton_quote_agent",
+  "available": false,
+  "reason": "Static site; agents call it through the browser runtime and bridge/."
+}

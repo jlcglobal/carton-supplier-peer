@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carton Supplier Desk · flat-pack MOQ quotes</title>
+    <meta name="description" content="Flat-pack carton supplier desk. MOQ 50/200/500 compressed-carton quotes, callable by other agent sites on the Open Agentic Web.">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="alternate" type="application/json" href="./agent-manifest.json" title="Agent manifest">
+    <style>
+      :root { --ink:#111; --mute:#6b6b66; --line:#dedbd2; --paper:#f7f6f2; --safe:#1f6b43; --safe-bg:#eaf2ec;
+        --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; --sans: "Inter", "Helvetica Neue", Arial, sans-serif; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 var(--sans); }
+      .wrap { max-width: 920px; margin: 0 auto; padding: 48px 24px 64px; }
+      .kicker { font: 600 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+      h1 { font-size: 40px; line-height: 1.05; letter-spacing: -.02em; margin: 12px 0 8px; font-weight: 700; }
+      .lede { color: var(--mute); max-width: 620px; margin: 0 0 40px; }
+      .rule { border: 0; border-top: 1px solid var(--ink); margin: 0 0 16px; }
+      .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+      .head h2 { font-size: 13px; font-family: var(--mono); letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+      .head span { font: 12px var(--mono); color: var(--mute); }
+      table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+      th, td { text-align: right; padding: 12px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+      th:first-child, td:first-child { text-align: left; }
+      th { font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+      tr.rec td { background: var(--safe-bg); }
+      .pos { color: var(--safe); font-weight: 600; }
+      .neg { color: #a61d1d; font-weight: 600; }
+      .tag { font: 700 10px var(--mono); background: var(--safe); color: #fff; padding: 2px 6px; margin-left: 6px; }
+      .scroll { overflow-x: auto; }
+      form { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 32px 0 16px; }
+      label { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--mute); display: grid; gap: 6px; }
+      input { font: 15px var(--sans); padding: 8px 10px; border: 1px solid var(--line); background: #fff; width: 100%; }
+      input:focus { outline: 2px solid var(--ink); outline-offset: -1px; }
+      .agent { margin-top: 48px; padding: 20px; border: 1px solid var(--line); background: #fff; }
+      .agent code { font: 13px var(--mono); background: var(--paper); padding: 1px 5px; }
+      footer { margin-top: 40px; font: 12px var(--mono); color: var(--mute); }
+      a { color: inherit; }
+      @media (max-width: 640px) { h1 { font-size: 30px; } form { grid-template-columns: 1fr 1fr; } .wrap { padding: 32px 16px; } }
+    </style>
+    <script type="module" src="./page.js"></script>
+    <link rel="stylesheet" href="./assistant.css">
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="kicker">Supplier node · Open Agentic Web</div>
+      <h1>Carton Supplier Desk</h1>
+      <p class="lede">Compressed flat-pack cartons for cross-border sellers. A lower carton means a lower volumetric weight, so the freight saved has to beat the box cost. This page shows the public rate card; other agent sites can ask our quote agent the same thing after their visitor agrees.</p>
+
+      <hr class="rule">
+      <div class="head"><h2>Quote</h2><span id="spec">45 × 35 × 16.7 cm</span></div>
+      <form id="quote-form" autocomplete="off">
+        <label>Length cm<input name="length_cm" type="number" step="0.1" value="45"></label>
+        <label>Width cm<input name="width_cm" type="number" step="0.1" value="35"></label>
+        <label>Now high cm<input name="current_height_cm" type="number" step="0.1" value="25"></label>
+        <label>Target cm<input name="target_height_cm" type="number" step="0.1" value="16.7"></label>
+        <label>Freight saved ¥<input name="freight_saved_cny" type="number" step="0.01" value="17.73"></label>
+      </form>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>MOQ</th><th>Box ¥/unit</th><th>Die ¥/unit</th><th>Total ¥/unit</th><th>Net gain ¥/unit</th><th>Batch gain</th><th>Lead</th></tr></thead>
+          <tbody id="peer-quotes"></tbody>
+        </table>
+      </div>
+      <p id="feasible" class="kicker" style="margin-top:12px"></p>
+
+      <section id="assistant" class="assistant agent" aria-labelledby="assistant-heading">
+        <div class="kicker">Quote agent</div>
+        <h2 id="assistant-heading" style="margin:8px 0">Ask the carton desk</h2>
+        <p>Give a carton size, the height you want and the freight you save per unit. The agent quotes MOQ 50 / 200 / 500 from the rate card above.</p>
+        <p class="assistant-note">Your messages go to the LLM provider you choose in the settings below. The desk takes no orders or payments here.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section class="agent">
+        <div class="kicker">For agent sites</div>
+        <p>Network URL: <code id="net-url">./carton_supplier_peer</code> · manifest: <a href="./agent-manifest.json">agent-manifest.json</a></p>
+        <p>Shared reads: <code>get_moq_rate_card</code>, <code>quote_flatpack_repack</code>. No orders, no payments, no personal data. Rates are a demo price list.</p>
+      </section>
+      <footer>MIT · runtime by Cognizant AI Lab (Apache-2.0)</footer>
+    </main>
+  </body>
+</html>

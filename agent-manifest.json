@@ -1,0 +1,76 @@
+{
+  "brand": "Carton Supplier Desk",
+  "networks": [
+    {
+      "name": "carton_supplier_peer",
+      "front_man": "carton_quote_agent",
+      "hocon": "./carton_supplier_peer.network.json",
+      "description": "Flat-pack carton supplier desk: MOQ 50/200/500 rate card and compressed-carton quotes that cut volumetric freight.",
+      "tags": [
+        "agentified-website",
+        "supplier",
+        "packaging-quotes",
+        "agent-commerce"
+      ],
+      "sample_queries": [
+        "Quote a 45x35 carton trimmed from 25cm to 16.7cm high, saving 17.73 CNY freight per unit, at MOQ 50, 200 and 500."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no other sites. Shares two public read actions (rate card, quote) with any caller through bridge/. No orders or payments."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "carton_supplier_peer",
+    "front_man": "carton_quote_agent",
+    "available": false,
+    "reason": "Static site; agents call it through the browser runtime and bridge/."
+  },
+  "theme": {
+    "primary": "#111111"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "carton_supplier_peer",
+        "front_man": "carton_quote_agent",
+        "aliases": [
+          "carton_supplier_peer",
+          "carton_quote_agent"
+        ],
+        "url": "carton_supplier_peer"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_moq_rate_card",
+      "quote_flatpack_repack"
+    ]
+  }
+}
